@@ -112,6 +112,7 @@ do_validate() {
     if [[ -f "$f" ]]; then printf '  [OK] %s\n' "$f"; else printf '  [MISSING] %s\n' "$f"; fail=1; fi
   done
   if systemctl is-active code-server >/dev/null 2>&1; then echo '  [OK] code-server service active'; else echo '  [WARN] code-server service not active'; fi
+  if systemctl is-active opencode-server >/dev/null 2>&1; then echo '  [OK] opencode-server service active'; else echo '  [WARN] opencode-server service not active'; fi
   if systemctl is-active docker >/dev/null 2>&1; then echo '  [OK] docker service active'; else echo '  [WARN] docker service not active'; fi
   # alias check
   if zsh -i -c 'whence -w tips 2>/dev/null | grep -q function && echo ok' 2>/dev/null | grep -q ok; then echo '  [OK] zsh functions loaded'; else echo '  [WARN] zsh functions not loaded'; fi
@@ -339,6 +340,10 @@ if [[ "$INSTALL_OPENCODE" == "1" ]]; then
     opencode --completions zsh > /usr/share/zsh/site-functions/_opencode 2>/dev/null || true
     opencode --completions bash > /etc/bash_completion.d/opencode 2>/dev/null || true
   fi
+  # boot service
+  cp "$CONFIG_DIR/opencode-server.service" /etc/systemd/system/opencode-server.service
+  systemctl daemon-reload 2>/dev/null || true
+  systemctl enable --now opencode-server 2>/dev/null || true
 fi
 
 # ---------- Swipterm background execution ----------

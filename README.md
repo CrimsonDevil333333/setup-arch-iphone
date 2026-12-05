@@ -26,7 +26,7 @@ sudo ./install.sh
 - Shell: zsh + autosuggestions + syntax highlighting + starship prompt
 - CLI goodies: fzf, ripgrep, fd, bat, eza, zoxide, tree, ncdu, duf, dust, procs, tldr, hyperfine, tokei, cloc, git-delta, xh, ...
 - code-server (VS Code in browser) on port 8080
-- OpenCode (auto-starts serving on shell open)
+- OpenCode (auto-starts on boot via systemd and on shell open as fallback)
 - Locale, hostname, SSH key, makepkg parallel builds
 - Compact fastfetch config tuned for narrow phone screens
 
